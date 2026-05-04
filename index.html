@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorador de Fondos - Dashboard Financiero</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-title">
+                <i class="fa-solid fa-chart-pie"></i>
+                <h1>Explorador de Fondos</h1>
+            </div>
+            <div class="header-actions">
+                <div class="fund-selector-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="fund-selector" list="fund-list" placeholder="Buscar fondo..." autocomplete="off">
+                    <datalist id="fund-list"></datalist>
+                </div>
+                <button id="btn-import" class="btn btn-secondary"><i class="fa-solid fa-upload"></i> Importar Excel</button>
+                <input type="file" id="file-import" accept=".csv, .xlsx, .xls" style="display: none;">
+                <button id="btn-export" class="btn btn-secondary"><i class="fa-solid fa-download"></i> Exportar Todo</button>
+                <button id="btn-clear-all" class="btn btn-danger" title="Borrar base de datos"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        </header>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state">
+            <i class="fa-solid fa-arrow-pointer empty-icon"></i>
+            <h2>Selecciona un fondo para comenzar</h2>
+            <p>Usa el buscador superior para seleccionar un fondo, o importa un archivo Excel para cargar la base de datos.</p>
+        </div>
+
+        <!-- Main Content -->
+        <main class="dashboard-main" id="main-content" style="display: none;">
+            <!-- Fund Header -->
+            <section class="fund-header-section">
+                <h2 id="display-fund-name">Nombre del Fondo</h2>
+                <span id="display-fund-class" class="badge neutral classification-badge">Clasificación</span>
+            </section>
+
+            <!-- Top Stats -->
+            <section class="stats-section" id="dynamic-stats">
+                <!-- Tarjetas generadas dinámicamente -->
+            </section>
+
+            <!-- Charts Section -->
+            <div class="chart-filters">
+                <span class="filter-label"><i class="fa-solid fa-calendar-days"></i> Rango del gráfico:</span>
+                <div class="filter-buttons">
+                    <button class="btn-filter active" data-range="all">Todo</button>
+                    <button class="btn-filter" data-range="1m">1M</button>
+                    <button class="btn-filter" data-range="3m">3M</button>
+                    <button class="btn-filter" data-range="6m">6M</button>
+                    <button class="btn-filter" data-range="ytd">YTD</button>
+                    <button class="btn-filter" data-range="1y">1A</button>
+                </div>
+            </div>
+            <section class="charts-section" id="charts-container">
+                <!-- Gráficos generados dinámicamente -->
+            </section>
+
+            <!-- Data Entry and Table Section -->
+            <section class="data-section">
+                <!-- Form -->
+                <div class="form-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-plus-circle"></i> Nuevo Registro</h3>
+                    </div>
+                    <form id="record-form">
+                        <div class="form-group">
+                            <label for="date-input">Fecha</label>
+                            <input type="date" id="date-input" required>
+                        </div>
+                        <div id="dynamic-form-inputs">
+                            <!-- Inputs generados dinámicamente según las monedas del fondo -->
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Guardar Registro</button>
+                    </form>
+                    <div class="base-date-info">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <p>El porcentaje de variación se calcula tomando como base la <strong>primera fecha disponible</strong> de este fondo.</p>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="table-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-table"></i> Historial de Registros</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="records-table">
+                            <thead id="table-head">
+                                <!-- Cabeceras generadas dinámicamente -->
+                            </thead>
+                            <tbody id="table-body">
+                                <!-- Filas generadas dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- SheetJS (Excel) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
